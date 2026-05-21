@@ -1,0 +1,33 @@
+---
+description: Run 承認の省略 — 一括強制実行の提案とクリティカル操作の確認（常時）
+alwaysApply: true
+---
+
+# 強制処理実行（Run 承認の整理）
+
+**目的:** Run ボタン連打を減らす。安全な作業は **1回の確認でまとめて進める**。
+
+## エージェントの判断
+
+見込み Run **3回以上**、手順 **3段以上**、またはユーザーが「まとめて実行」と言ったら、実装前に **強制処理実行** を提案する。
+
+ユーザーが **はい** なら安全範囲で止まらず進める。**いいえ** なら1手順ずつ。
+
+## 強制処理実行してよいもの（カスタマイズ可）
+
+- 読取: git status/diff/log、grep、ファイル読取
+- ローカル: install、dev 起動、test、lint、build（`{{APP_PATH}}`）
+- 依頼範囲内の編集（commit/push は別）
+- readonly explore サブエージェント
+
+## クリティカル — 個別確認
+
+破壊・課金、git push/force、データ消失、秘密の書き込み、依頼外 commit
+
+## ユーザー向け（Cursor 設定）
+
+**Cursor Settings → Agents → Auto-Run**（`Cmd+Shift+J`）。詳細は [Cursor環境セットアップ.template.md](../Cursor環境セットアップ.template.md)
+
+## 報告
+
+[表示中心の応答](表示中心の応答.mdc) に従い、完了時にまとめて報告する。

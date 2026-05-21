@@ -1,0 +1,88 @@
+/* @theme si-stakeholder */
+/* SI / ステークホルダー向け（落ち着いたトーン） */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap');
+
+section {
+  background: #faf9f5;
+  color: #141413;
+  font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif;
+  font-size: 28px;
+  padding: 48px 56px;
+  line-height: 1.45;
+}
+
+h1 {
+  color: #141413;
+  font-size: 1.6em;
+  font-weight: 700;
+  border-bottom: 3px solid #d97757;
+  padding-bottom: 0.2em;
+  margin-bottom: 0.6em;
+}
+
+h2 {
+  color: #3d3d3a;
+  font-size: 1.15em;
+  font-weight: 600;
+  margin-top: 0.8em;
+}
+
+h3 {
+  font-size: 1em;
+  color: #5c5c58;
+}
+
+strong {
+  color: #b4532a;
+}
+
+ul,
+ol {
+  margin-top: 0.4em;
+}
+
+li {
+  margin-bottom: 0.25em;
+}
+
+blockquote {
+  border-left: 4px solid #d97757;
+  background: #f3f1eb;
+  padding: 0.4em 0.8em;
+  color: #3d3d3a;
+  font-size: 0.92em;
+}
+
+table {
+  font-size: 0.85em;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th {
+  background: #ebe8e0;
+  padding: 0.35em 0.6em;
+}
+
+td {
+  border: 1px solid #ddd9d0;
+  padding: 0.35em 0.6em;
+}
+
+section.lead h1 {
+  font-size: 2em;
+  border-bottom: none;
+  text-align: center;
+}
+
+section.lead p {
+  text-align: center;
+  color: #5c5c58;
+}
+
+header,
+footer {
+  color: #8a8a85;
+  font-size: 0.55em;
+}

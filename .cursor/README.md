@@ -1,54 +1,86 @@
-# Cursor コンテキスト（テンプレート）
+# 00 — Cursor コンテキスト（テンプレート）
 
-SI プロジェクト向けの **Rules** と **Skills** のテンプレートです。  
-新規プロジェクトでは `.cursor/` ごとコピーし、パスとドメイン記述を置換してください。
+**フェーズ A:** AGENTS.md / Rules / Skills の整備  
+**フォルダ名:** `.cursor`（IDE 既定のためリネームしない）
 
-## 構成
+## このフォルダの役割
 
-| 配下 | 形式 | 内容 |
-|------|------|------|
-| [rules/](rules/) | `*.mdc` | 短い制約 |
-| [skills/](skills/) | `<name>/SKILL.md` | 多段ワークフロー |
+Cursor AI 駆動 SI 開発用の **コンテキスト層**。ドメインルールと作業手順を置き、毎回の口頭説明を減らす。
 
-## スラッシュコマンド（任意）
+| 配下 | 和名の付け方 | 内容 |
+|------|--------------|------|
+| [rules/](rules/) | **和名 `.mdc`** | 短い制約（常時 / glob） |
+| [skills/](skills/) | **和名フォルダ** + `SKILL.md` | 多段ワークフロー |
 
-よく使う Skill には英名フォルダを追加し、フロントマターに `disable-model-invocation: true` を付けると `/command` で明示呼び出しできます。  
-本体は別フォルダの `SKILL.md` を読み込むパターン（プロジェクト例: `docs-sync` → `文書同期`）も可。
+> Rules は `rules/*.mdc`、Skills は `skills/<フォルダ>/SKILL.md`。  
+> 詳細: [templates/cursor-naming-dual-structure.md](../templates/cursor-naming-dual-structure.md)
+
+## スラッシュコマンド（`/`）
+
+よく使う手順は **英名フォルダ**（スラッシュ用）→ **和名フォルダ**（本体）を読む。
+
+| `/` | 英名 | 本体（和名） |
+|-----|------|--------------|
+| `/docs-sync` | [docs-sync](skills/docs-sync/SKILL.md) | [文書同期](skills/文書同期/SKILL.md) |
+| `/marp-slides` | [marp-slides](skills/marp-slides/SKILL.md) | [Marpスライド](skills/Marpスライド/SKILL.md) |
+
+- 英名エントリ: `disable-model-invocation: true`（**明示的 `/` のときだけ**）
+- 和名フォルダ: 文脈に応じて自動参照しうる
+- `@docs-sync` でも添付可
+
+インフラ系（`cloud-deploy` / `github-ci`）は頻度が低いためスラッシュ未作成でも可。必要なら同型で追加。
 
 ## Skill 追加時の運用
 
-1. **本ファイル** — Skills 表に1行追加
-2. **AGENTS.md** — スキル一覧を更新
-3. 仕様に触れる場合 — `docs-sync` に従い `01-docs/` を更新
+1. **本ファイル** — Skills 表に1行
+2. **AGENTS.md** — スキル一覧
+3. よく使う場合 — 英名スラッシュエントリ + 上表
+4. 仕様変更 — [文書同期](skills/文書同期/SKILL.md) → `01-docs/`
+
+`description` は英語1文（自動選択用）。`name:` は英語 ID。
 
 ## Rules 一覧
 
-| ファイル | 適用 | 概要 |
-|----------|------|------|
-| [display-first-response.mdc](rules/display-first-response.mdc) | 常時 | 非エンジニア向け・短文・実況禁止 |
-| [setup-progress.mdc](rules/setup-progress.mdc) | 常時 | install / セットアップの進捗表 |
-| [force-batch-run.mdc](rules/force-batch-run.mdc) | 常時 | Run 承認の一括実行提案 |
-| [stack-conventions.mdc](rules/stack-conventions.mdc) | glob 要設定 | TypeScript / フレームワーク規約 |
+| ファイル（和名） | 適用 | 概要 |
+|------------------|------|------|
+| [表示中心の応答.mdc](rules/表示中心の応答.mdc) | 常時 | 赤見出し・短文・実況禁止 |
+| [セットアップ進捗.mdc](rules/セットアップ進捗.mdc) | 常時 | install・進捗表・完了定義 |
+| [強制処理実行.mdc](rules/強制処理実行.mdc) | 常時 | Run 一括提案・クリティカル個別確認 |
+| [GCPターミナル操作.mdc](rules/GCPターミナル操作.mdc) | 常時 | ターミナル優先・プロジェクト確認 |
+| [GCPコスト抑制.mdc](rules/GCPコスト抑制.mdc) | 常時 | dev 最小・DB 停止 |
+| [stack-conventions.mdc](rules/stack-conventions.mdc) | glob 要設定 | スタック規約（英名可） |
+| [domain-overview.mdc.template](rules/domain-overview.mdc.template) | 任意 | ドメイン固有（コピーして使用） |
+
+英名版（`display-first-response.mdc` 等）も同梱。プロジェクトで和名か英名か一方に揃えてよい。
 
 ## Skills 一覧
 
 | フォルダ | フェーズ | いつ読むか |
 |----------|----------|------------|
-| [docs-sync](skills/docs-sync/SKILL.md) | 横断 | 要件・UI・コードの変更時 |
-| [ui-prototype-review](skills/ui-prototype-review/SKILL.md) | P | UI レビュー・確定事項の記入 |
-| [prototype-fix](skills/prototype-fix/SKILL.md) | P | プロトタイプ修正依頼 |
-| [prototype-show](skills/prototype-show/SKILL.md) | P | 画面表示・確認 URL |
+| [文書同期](skills/文書同期/SKILL.md) | 横断 | 要件・UI・コードの整合 |
+| [Marpスライド](skills/Marpスライド/SKILL.md) | 横断 | 週次報告・ステークホルダー資料 |
+| [ui-prototype-review](skills/ui-prototype-review/SKILL.md) | P | UI レビュー |
+| [prototype-fix](skills/prototype-fix/SKILL.md) | P | プロトタイプ修正 |
+| [prototype-show](skills/prototype-show/SKILL.md) | P | 画面表示 |
 | [prototype-to-production](skills/prototype-to-production/SKILL.md) | D | モック→API |
-| [github-ci](skills/github-ci/SKILL.md) | G | GitHub Actions |
-| [cloud-deploy](skills/cloud-deploy/SKILL.md) | F | クラウドデプロイ |
-| [si-pr-review](skills/si-pr-review/SKILL.md) | 横断 | PR 前レビュー |
-| [si-requirements-traceability](skills/si-requirements-traceability/SKILL.md) | 横断 | 要件 ID・影響分析 |
+| [github-ci](skills/github-ci/SKILL.md) | G | CI/CD |
+| [cloud-deploy](skills/cloud-deploy/SKILL.md) | F | デプロイ |
+| [si-pr-review](skills/si-pr-review/SKILL.md) | 横断 | PR レビュー |
+| [si-requirements-traceability](skills/si-requirements-traceability/SKILL.md) | 横断 | 要件トレース |
+
+## Cursor 環境（Marp・使用量）
+
+- [Cursor環境セットアップ.template.md](Cursor環境セットアップ.template.md)
+- [01-docs/slides/README.md](../01-docs/slides/README.md)
+
+## 学習リソース
+
+| リソース | URL |
+|----------|-----|
+| Cursor AI 駆動開発（プレイリスト） | https://www.youtube.com/watch?v=epTwqBnA4M4&list=PL-1KBX2gDRujhyDRmtKCmE-4TmrMzlMR1 |
+| Rules / Skills / Commands | https://zenn.dev/redamoon/articles/article38-cursor-skills-rules-commands |
+| Cursor Rules 公式 | https://cursor.com/ja/docs/rules |
 
 ## 個人 Skills
 
-`si-pr-review` / `si-requirements-traceability` は `~/.cursor/skills/` に置くと全案件で使えます。  
-リポジトリ内コピーは onboarding 用の重複提供です。
-
-## ドメイン固有 Rule（任意）
-
-[domain-overview.mdc.template](rules/domain-overview.mdc.template) を `domain-overview.mdc` にコピーし、業務ルールを記入してください。
+`~/.cursor/skills/si-pr-review`, `si-requirements-traceability`

@@ -74,17 +74,20 @@ AI エージェント向けのプロジェクト設計書。人間向けの詳�
 
 ## スキル一覧
 
-詳細は [.cursor/README.md](.cursor/README.md)。追加時は AGENTS.md と README を同時更新する。
+詳細は [.cursor/README.md](.cursor/README.md)。和名 + `/` 英名の例: `/docs-sync` → `文書同期`, `/marp-slides` → `Marpスライド`
 
-| Skill | いつ使うか |
-|-------|------------|
-| `docs-sync` | 要件・UI・コードの整合 |
+| `/` または Skill | いつ使うか |
+|------------------|------------|
+| `/docs-sync` | 要件・UI・コードの整合 |
+| `/marp-slides` | 週次報告・ステークホルダー向けスライド |
 | `ui-prototype-review` | プロトタイプ UI のレビュー |
 | `prototype-fix` | プロトタイプ修正依頼 |
 | `prototype-to-production` | モック→API 接続 |
-| `github-ci` | CI/CD ワークフロー |
+| `github-ci` | CI/CD |
 | `cloud-deploy` | クラウドデプロイ |
-| `si-pr-review` | PR 作成前の自己レビュー |
+| `si-pr-review` | PR 前レビュー |
 | `si-requirements-traceability` | 要件 ID の影響分析 |
 
-**Rules:** `display-first-response` / `setup-progress` / `force-batch-run` / `stack-conventions` — 詳細は `.cursor/README.md`
+**Rules（和名）:** `表示中心の応答` / `セットアップ進捗` / `強制処理実行` / `GCPターミナル操作` / `GCPコスト抑制` / `stack-conventions`
+
+**学習（任意）:** [開発プラン]({{DOCS_PLAN}}) §3、[Cursor環境セットアップ.template.md](.cursor/Cursor環境セットアップ.template.md)

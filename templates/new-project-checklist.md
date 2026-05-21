@@ -20,6 +20,8 @@
 | `{{CLOUD_PROVIDER}}` | GCP / AWS | インフラ |
 | `{{CLOUD_PROJECT_ID}}` | my-project-dev | クラウド ID |
 | `{{CLOUD_REGION}}` | asia-northeast1 | リージョン |
+| `{{INFRA_PATH}}` | `03-infra` | Terraform / scripts |
+| `{{DOCS_OPS_DEPLOY}}` | `01-docs/04-ops/deploy-gcp.md` | デプロイ・コスト抑制 |
 
 ## 3. Rules の調整
 
@@ -27,11 +29,14 @@
 - [ ] `force-batch-run.mdc` の「実行してよいコマンド」をプロジェクト用に更新
 - [ ] ドメイン固有 Rule が必要なら `domain-overview.mdc.template` をコピーして記入
 
-## 4. Skills の調整
+## 4. Skills / Rules の調整
 
-- [ ] `docs-sync` / `ui-prototype-review` 内の doc パスを AGENTS.md と一致させる
-- [ ] `github-ci` / `cloud-deploy` にサービス名・Secret 名を記載（値は書かない）
-- [ ] よく使う Skill には英名フォルダ + `disable-model-invocation: true` のスラッシュエントリを追加
+- [ ] GCP Rules の `{{CLOUD_PROJECT_ID}}` を実値に（[GCPターミナル操作](../.cursor/rules/GCPターミナル操作.mdc)）
+- [ ] `docs-sync` / `文書同期` の doc パスを AGENTS.md と一致
+- [ ] `01-docs/slides/` と Marp 拡張（[slides/README](../01-docs/slides/README.md)）
+- [ ] `Cursor環境セットアップ.template.md` → プロジェクト用にリネーム・置換
+- [ ] よく使う Skill は和名本体 + 英名 `/` 入口（[二重構成の説明](cursor-naming-dual-structure.md)）
+- [ ] `開発プラン` に学習リンク（YouTube / Zenn）を残すかプロジェクト用に差し替え
 
 ## 5. 文書の優先順位（合意）
 

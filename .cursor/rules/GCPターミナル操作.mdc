@@ -1,0 +1,65 @@
+---
+description: GCP は Cursor ターミナルで操作。操作前にプロジェクト {{CLOUD_PROJECT_ID}} を必ず確認。不一致時は作業停止
+alwaysApply: true
+---
+
+# GCP ターミナル操作
+
+## 原則
+
+- GCP の設定・デプロイ・確認は **Cursor のターミナル**（Mac 上）で `gcloud` / `terraform` / `docker` を使う
+- **GCP Console の画面操作は書かない・案内しない**（下記例外のみ）
+
+## GCP プロジェクト確認（必須）
+
+`gcloud` / `terraform` / `{{INFRA_PATH}}/scripts/` など **GCP に触れる操作の前**に、必ずプロジェクトを確認する。
+
+| 項目 | 値 |
+|------|-----|
+| **既定プロジェクト** | `{{CLOUD_PROJECT_ID}}` |
+| **既定リージョン** | `{{CLOUD_REGION}}` |
+
+### 手順（エージェント・手順書）
+
+1. 確認コマンドを実行する（最初の GCP 手順として必ず入れる）
+
+```bash
+gcloud config get-value project
+```
+
+2. 出力が **`{{CLOUD_PROJECT_ID}}`** と一致することを確認する
+3. **`gcloud` コマンドには可能な限り `--project={{CLOUD_PROJECT_ID}}` を付ける**
+4. `terraform plan` / `apply` のときは、plan 出力の `project` が一致することも確認する
+
+### 一致しないとき
+
+- **以降の GCP 操作を実行しない**
+- ユーザーに **現在のプロジェクト ID** と **期待値** を報告する
+- 修正案を **1つだけ** 示す（例: `gcloud config set project {{CLOUD_PROJECT_ID}}` のあと再確認）
+- [setup-progress](setup-progress.mdc) または [セットアップ進捗](セットアップ進捗.mdc) に従う場合は **全体: 未完了**
+
+### 例外
+
+- ユーザーがチャットで **別プロジェクト ID を明示**したときのみ、その ID で進めてよい（冒頭に「使用中プロジェクト: ○○」と書く）
+
+## Console を使ってよい例外
+
+- `gcloud auth login` など **ブラウザ認証が必須**のとき
+- 課金アカウント紐付け・組織ポリシーなど **CLI だけでは権限不足**のとき
+- ユーザーが Console 操作を明示したとき
+
+## エージェント・手順書の書き方
+
+| 項目 | ルール |
+|------|--------|
+| 実行環境 | 各手順に `環境: Cursor ターミナル` と記載 |
+| 「あなたがやること」 | **ユーザーがターミナルで実行**する作業であることを明示 |
+| コマンド | Console リンクのみにせず、同等の `gcloud` / `terraform` を優先 |
+| プロジェクト | 操作前に `gcloud config get-value project` で確認。不一致なら停止 |
+| スクリプト | 繰り返し手順は `{{INFRA_PATH}}/scripts/` に置き、文書から呼び出す |
+
+## 参照
+
+- `{{DOCS_OPS_DEPLOY}}`
+- [GCPコスト抑制.mdc](./GCPコスト抑制.mdc)
+- [cloud-deploy](../skills/cloud-deploy/SKILL.md)

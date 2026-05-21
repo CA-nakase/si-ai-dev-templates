@@ -1,0 +1,31 @@
+---
+description: GCP 利用時は dev 最小構成・停止手順・不要リソース削除でコストを抑える
+alwaysApply: true
+---
+
+# GCP コスト抑制
+
+## 原則（dev / 運用試行）
+
+| 方針 | 内容 |
+|------|------|
+| 最小 SKU | DB は最小インスタンス、サーバレスは **min=0**、CPU/メモリは必要最小 |
+| 常時起動を避ける | **最大のコストはマネージド DB** — 使わない日は停止または `destroy` |
+| 試験後 | `{{INFRA_PATH}}/scripts/cost-stop-dev.sh` または `terraform destroy`（プロジェクトに用意） |
+| 本番化前 | バックアップ・HA・min インスタンスは要件確定後にだけ上げる |
+
+## エージェントの判断
+
+- 新規 GCP リソース提案時は **月額影響**を1行で書く（常時起動かどうか）
+- 高コスト案（HA SQL、min≥1、常時クエリ基盤）を出すときは **安い代替**を併記
+- Terraform の dev 既定（バックアップ OFF 等）を崩さない。上げる場合はユーザー承認
+
+## ユーザー向け手順
+
+- 停止・再開: `{{DOCS_OPS_DEPLOY}}` の「コスト抑制」章
+- スクリプト例: `cost-stop-dev.sh` / `cost-resume-dev.sh`（`{{INFRA_PATH}}/scripts/`）
+
+## 参照
+
+- [GCPターミナル操作.mdc](./GCPターミナル操作.mdc)
+- [cloud-deploy](../skills/cloud-deploy/SKILL.md)

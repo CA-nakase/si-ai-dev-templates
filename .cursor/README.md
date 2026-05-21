@@ -21,7 +21,7 @@
 | `/proto-fix` | [proto-fix](skills/proto-fix/SKILL.md) | [プロトタイプ修正](skills/プロトタイプ修正/SKILL.md) |
 | `/proto-show` | [proto-show](skills/proto-show/SKILL.md) | [プロトタイプ表示](skills/プロトタイプ表示/SKILL.md) |
 | `/proto-prod` | [proto-prod](skills/proto-prod/SKILL.md) | [プロトタイプ本番化](skills/プロトタイプ本番化/SKILL.md) |
-| `/github-ci` | [github-ci](skills/github-ci/SKILL.md) | [GitHub-CI](skills/GitHub-CI/SKILL.md) |
+| `/github-ci` | [github-ci](skills/github-ci/SKILL.md) | [GitHub連携](skills/GitHub連携/SKILL.md) |
 | `/cloud-deploy` | [cloud-deploy](skills/cloud-deploy/SKILL.md) | [クラウドデプロイ](skills/クラウドデプロイ/SKILL.md) |
 | `/si-pr-review` | [si-pr-review](skills/si-pr-review/SKILL.md) | [PRレビュー](skills/PRレビュー/SKILL.md) |
 | `/si-requirements-traceability` | [si-requirements-traceability](skills/si-requirements-traceability/SKILL.md) | [要件トレーサビリティ](skills/要件トレーサビリティ/SKILL.md) |

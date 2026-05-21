@@ -38,7 +38,7 @@ disable-model-invocation: true
 | `/proto-fix` | proto-fix | プロトタイプ修正 |
 | `/proto-show` | proto-show | プロトタイプ表示 |
 | `/proto-prod` | proto-prod | プロトタイプ本番化 |
-| `/github-ci` | github-ci | GitHub-CI |
+| `/github-ci` | github-ci | GitHub連携 |
 | `/cloud-deploy` | cloud-deploy | クラウドデプロイ |
 | `/si-pr-review` | si-pr-review | PRレビュー |
 | `/si-requirements-traceability` | si-requirements-traceability | 要件トレーサビリティ |

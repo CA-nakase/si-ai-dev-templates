@@ -1,41 +1,13 @@
 ---
 name: si-requirements-traceability
-description: Maps SI requirements to screens, APIs, and tests with change-impact notes. Use when adding requirements, tracing FR IDs, acceptance criteria, or documenting what to update on a spec change.
+description: Slash entry for requirements traceability. Loads 要件トレーサビリティ. Use via /si-requirements-traceability.
+disable-model-invocation: true
 ---
 
-# SI requirements traceability
+# 要件トレーサビリティ（/si-requirements-traceability）
 
-## When to use
+**スラッシュ用エントリ。** 本体は [要件トレーサビリティ](../要件トレーサビリティ/SKILL.md)。
 
-- New or changed functional requirement
-- Acceptance / UAT preparation
-- Impact analysis before implementation
-
-## Traceability table (output template)
-
-| Req ID | Summary | Screen / UI | API | Tests | Doc to update first |
-|--------|---------|-------------|-----|-------|---------------------|
-| FR-xxx | | | | | |
-
-Fill one row per requirement touched in the change.
-
-## Change-impact order
-
-1. **Stakeholder-facing spec** (requirements doc, signed section)
-2. **UI / behavior spec** (wireframes, UI rules)
-3. **Technical design** (API contract, data model)
-4. **Implementation**
-5. **Tests** that prove the requirement
-
-If code already exists and spec is wrong: **stop** — align spec before coding unless explicitly in prototype/explore phase.
-
-## Checklist
-
-- [ ] Every new feature has a Req ID or explicit "prototype-only" label
-- [ ] No orphan APIs (endpoint without requirement or ADR note)
-- [ ] Test names reference behavior, not implementation detail
-- [ ] Breaking changes called out in impact column
-
-## Subagent hint
-
-- **explore**: find all callers when Req ID touches shared modules
+1. 本体を **全文読み込む**
+2. トレース表と変更影響の順序に従う
+3. 本体と矛盾する省略をしない

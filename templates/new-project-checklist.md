@@ -35,7 +35,7 @@
 - [ ] `docs-sync` / `文書同期` の doc パスを AGENTS.md と一致
 - [ ] `01-docs/slides/` と Marp 拡張（[slides/README](../01-docs/slides/README.md)）
 - [ ] `Cursor環境セットアップ.template.md` → プロジェクト用にリネーム・置換
-- [ ] よく使う Skill は和名本体 + 英名 `/` 入口（[二重構成の説明](cursor-naming-dual-structure.md)）
+- [ ] 全 Skill が和名本体 + 英名 `/` 入口（[対応表](cursor-naming-dual-structure.md) の10組をコピー）
 - [ ] `開発プラン` に学習リンク（YouTube / Zenn）を残すかプロジェクト用に差し替え
 
 ## 5. 文書の優先順位（合意）

@@ -76,17 +76,18 @@ AI エージェント向けのプロジェクト設計書。人間向けの詳�
 
 詳細は [.cursor/README.md](.cursor/README.md)。和名 + `/` 英名の例: `/docs-sync` → `文書同期`, `/marp-slides` → `Marpスライド`
 
-| `/` または Skill | いつ使うか |
-|------------------|------------|
-| `/docs-sync` | 要件・UI・コードの整合 |
-| `/marp-slides` | 週次報告・ステークホルダー向けスライド |
-| `ui-prototype-review` | プロトタイプ UI のレビュー |
-| `prototype-fix` | プロトタイプ修正依頼 |
-| `prototype-to-production` | モック→API 接続 |
-| `github-ci` | CI/CD |
-| `cloud-deploy` | クラウドデプロイ |
-| `si-pr-review` | PR 前レビュー |
-| `si-requirements-traceability` | 要件 ID の影響分析 |
+| `/` | 和名本体 | いつ使うか |
+|-----|----------|------------|
+| `/docs-sync` | 文書同期 | 要件・UI・コードの整合 |
+| `/marp-slides` | Marpスライド | 週次報告スライド |
+| `/ui-review` | UIプロトタイプレビュー | プロトタイプ UI レビュー |
+| `/proto-fix` | プロトタイプ修正 | プロトタイプ修正依頼 |
+| `/proto-show` | プロトタイプ表示 | 画面表示・URL 案内 |
+| `/proto-prod` | プロトタイプ本番化 | モック→API |
+| `/github-ci` | GitHub-CI | CI/CD |
+| `/cloud-deploy` | クラウドデプロイ | クラウドデプロイ |
+| `/si-pr-review` | PRレビュー | PR 前レビュー |
+| `/si-requirements-traceability` | 要件トレーサビリティ | 要件 ID・影響分析 |
 
 **Rules（和名）:** `表示中心の応答` / `セットアップ進捗` / `強制処理実行` / `GCPターミナル操作` / `GCPコスト抑制` / `stack-conventions`
 

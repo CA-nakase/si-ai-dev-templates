@@ -1,0 +1,90 @@
+# AGENTS.md — {{GITHUB_ORG}}/{{REPO_NAME}}
+
+AI エージェント向けのプロジェクト設計書。人間向けの詳細は `01-docs/` を参照する。
+
+## 文書の優先順位（矛盾時）
+
+1. **ステークホルダー合意** — [{{DOCS_REQUIREMENTS}}]({{DOCS_REQUIREMENTS}}) の合意セクション
+2. **UI・業務ルール（確定分）** — [{{DOCS_UI}}]({{DOCS_UI}}) の「確定事項」
+3. **開発計画** — [{{DOCS_PLAN}}]({{DOCS_PLAN}})
+4. **本ファイル** — 構成・作業のしかた
+5. **プロトタイプ実装** — 試行中の挙動。確定前は UI 要件のドラフトに従い、合意後にコードを揃える
+
+## プロダクト要約
+
+（1段落で記述: 何のシステムか、誰が使うか、MVP の範囲）
+
+| 概念 | 内容 |
+|------|------|
+| **入力の正** | （例: 編集可能な画面・API のみ） |
+| **集計・表示** | （例: 読取専用ビュー、都度計算） |
+| **ドメインライブラリ** | `{{APP_PATH}}/src/lib/{{DOMAIN_LIB}}/`（該当時） |
+
+## リポジトリ構成
+
+```
+├── AGENTS.md
+├── README.md
+├── 01-docs/          # 要件・計画・UI・運用
+├── {{APP_PATH}}/     # アプリケーション
+├── 03-infra/         # インフラ（該当時）
+├── 04-pm/            # プロジェクト管理（任意）
+├── .cursor/          # Rules / Skills
+└── .github/          # CI/CD（該当時）
+```
+
+## ルート・画面（プロトタイプ時は記入）
+
+| パス | 役割 |
+|------|------|
+| `/` | |
+| （追加） | |
+
+起動: `cd {{APP_PATH}} && npm run dev` → http://localhost:3000
+
+## インフラ（確定後に記入）
+
+- GitHub: `{{GITHUB_ORG}}/{{REPO_NAME}}`
+- クラウド: `{{CLOUD_PROVIDER}}` / `{{CLOUD_PROJECT_ID}}` / `{{CLOUD_REGION}}`
+- 目標リリース日: （記入）
+
+## Cursor 開発の使い分け
+
+| 層 | 役割 |
+|----|------|
+| **AGENTS.md** | 全体方針・文書優先順位 |
+| **Rules** | 短い制約（常時 / glob） |
+| **Skills** | 多段ワークフロー |
+| **Subagents** | explore / shell / Browser の分離 |
+| **Plan → Agent** | 大きな機能は Plan で合意後に実装 |
+
+### サブエージェント
+
+| 種別 | 使うとき |
+|------|----------|
+| **explore** | 広いコード探索 |
+| **shell** | git / npm / クラウド CLI |
+| **Browser** | UI の操作感確認 |
+
+## 作業時の注意
+
+- **プロトタイプ進行中**: プロトタイプ以外の依頼ではドメイン lib と `01-docs/` を優先し、UI は最小差分
+- **スコープ**: 依頼外のリファクタ・ドキュメント大量追加はしない
+- **テスト**: ビジネスロジック変更時はテストを追加・更新
+
+## スキル一覧
+
+詳細は [.cursor/README.md](.cursor/README.md)。追加時は AGENTS.md と README を同時更新する。
+
+| Skill | いつ使うか |
+|-------|------------|
+| `docs-sync` | 要件・UI・コードの整合 |
+| `ui-prototype-review` | プロトタイプ UI のレビュー |
+| `prototype-fix` | プロトタイプ修正依頼 |
+| `prototype-to-production` | モック→API 接続 |
+| `github-ci` | CI/CD ワークフロー |
+| `cloud-deploy` | クラウドデプロイ |
+| `si-pr-review` | PR 作成前の自己レビュー |
+| `si-requirements-traceability` | 要件 ID の影響分析 |
+
+**Rules:** `display-first-response` / `setup-progress` / `force-batch-run` / `stack-conventions` — 詳細は `.cursor/README.md`

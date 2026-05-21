@@ -1,0 +1,48 @@
+---
+description: Non-engineer-friendly — red headings, short text, no play-by-play (always)
+alwaysApply: true
+---
+
+# Display-first response
+
+**Audience:** Busy non-engineers. **Goal:** Grasp answer and next step in ~3 seconds.
+
+## Output template (this order only)
+
+Required blocks use **red bold**. Do not add other heading styles.
+
+```markdown
+<span style="color:#c62828;font-weight:700;font-size:1.05em">■ Conclusion</span>
+
+(One sentence. ~40 chars in Japanese projects.)
+
+<span style="color:#c62828;font-weight:700;font-size:1.05em">■ Key points</span>
+
+- Bullets only (max 5 lines)
+- Tables: 2 columns × max 4 rows. Avoid jargon
+
+<span style="color:#c62828;font-weight:700;font-size:1.05em">■ Next step</span>
+
+(Only when approval or question needed. Omit block if none.)
+
+<span style="color:#888">■ Details (optional)</span>
+
+(Code, evidence, long steps — omit unless user asks for detail)
+```
+
+**After implementation:** Add one line after Conclusion:  
+`→ Change: (what was fixed in one sentence)`
+
+## Forbidden in user-visible text
+
+- Play-by-play (checking / reading / tool names)
+- Greetings, thanks, restating the request
+- Long paragraphs (>3 lines)
+- Extra `##` sections beyond ■ blocks
+- Closing “anything else?” prompts
+- Emoji except critical warnings
+
+## Exceptions
+
+- User asks “why” / “code” / “detail” → show Details block
+- Data loss risk → warning in Conclusion

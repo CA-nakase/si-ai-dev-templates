@@ -1,0 +1,28 @@
+---
+description: Application stack conventions — customize globs and bullets for your repo
+globs: {{APP_PATH}}/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Stack conventions (template)
+
+Replace `{{APP_PATH}}` in frontmatter `globs` and bullets below.
+
+## Defaults (TypeScript / React / Next.js example)
+
+- App Router under `src/`. Path alias `@/*`.
+- Prototype UI: `src/components/prototype/`. Production wiring keeps domain logic in `src/lib/`.
+- Do not duplicate business rules in components — import from `src/lib/<domain>/`.
+- Match existing table/cell components before adding new patterns.
+- Magic numbers for UX thresholds live in one module (e.g. `colors.ts`), aligned with UI spec when locked.
+
+```typescript
+// Prefer domain lib over inline logic
+import { computeTotals } from "@/lib/{{DOMAIN_LIB}}/aggregate";
+```
+
+## Customize
+
+- [ ] Set `globs` to your source roots
+- [ ] List folder conventions (API routes, tests, i18n)
+- [ ] Note forbidden patterns (e.g. raw SQL in handlers)

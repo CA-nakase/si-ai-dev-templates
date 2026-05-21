@@ -1,0 +1,47 @@
+---
+description: Batch safe tool runs after one user approval — critical ops still confirmed separately
+alwaysApply: true
+---
+
+# Force batch run (reduce Run clicks)
+
+**Goal:** After one approval, run safe read/build/test steps without stopping for each Run.
+
+## When to propose (before starting work)
+
+| Condition | Examples |
+|-----------|----------|
+| Expected **≥3** Runs | Setup, multi-file edit + lint |
+| **≥3** sequential steps | install → migrate → dev |
+| User explicitly asks | “batch run”, “run all”, “まとめて実行” |
+
+**Proposal format (once, under ■ Next step):**
+
+1. Approve batch run? (yes / no)
+2. What will run (bullets, max 8, command names OK)
+3. If **critical** ops included, call out in one line
+
+If user says **yes**, proceed without pausing for non-critical Runs.
+
+## Allowed in batch (customize per project)
+
+- Read: `git status` / `diff` / `log`, grep, file read, curl GET
+- Local dev: package install, `dev` start, unit tests, lint, build (in app path)
+- Edits within request scope (**not** commit/push unless asked)
+- Readonly explore subagent
+
+## Critical — never batch; confirm each time
+
+| Type | Examples |
+|------|----------|
+| Destructive / billing | terraform destroy/apply, cloud resource create/delete, production DB |
+| Git remote | push, hard reset, force push |
+| Data loss | bulk delete, `rm -rf`, production migrations |
+| Secrets | writing secrets to `.env`, printing secret values |
+| Out of scope | commit without request, large unrelated refactors |
+
+If a task mixes safe and critical steps, batch only the safe part; confirm critical immediately before execution.
+
+## Reporting
+
+During batch, follow display-first-response: summarize at **end**, not “press Run” between steps.

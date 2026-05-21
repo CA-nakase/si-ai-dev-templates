@@ -1,0 +1,44 @@
+---
+description: Terminal install and setup — time estimates, progress table, do-not-close warnings
+alwaysApply: true
+---
+
+# Setup progress visibility
+
+## When this applies
+
+- `npm install` / `npm ci`, toolchain install
+- Cloud CLI / terraform / docker first-time setup
+- `.env`, DB, ORM first-time setup
+- User says “set up environment”, “install”, etc.
+
+## Execution
+
+| Item | Rule |
+|------|------|
+| Steps | **One at a time**. Avoid long opaque scripts |
+| Terminal | Use `echo "=== [n/N] step name ==="` between commands |
+| Chat | After each step, add one row to the table below. No play-by-play |
+| End | Run verification command; state **Overall: complete** or **Overall: incomplete** |
+
+## Progress table (chat)
+
+| Step | Estimate | Status | Verification |
+|------|----------|--------|--------------|
+| (example) npm install | 1–5 min | complete | `node_modules` present |
+
+- **Status:** `complete` / `failed` / `not started`
+- Pair with [display-first-response](display-first-response.mdc): Conclusion states overall result
+
+## Time estimates (before starting)
+
+If ≥2 steps or any step likely **>1 min**, state total and per-step estimates in Key points.
+
+## Do-not-close warning (before long steps)
+
+Remind user not to close: Cursor terminal, this chat, auth browser tab, Docker Desktop (if applicable).
+
+## Completion criteria
+
+State completion criteria in the first reply (e.g. “`npm run dev` opens localhost:3000”).  
+If any step failed, **Overall: incomplete** and give **one** next command for the user.

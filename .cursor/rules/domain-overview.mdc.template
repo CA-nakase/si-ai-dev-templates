@@ -1,0 +1,27 @@
+---
+description: Domain overview — copy to domain-overview.mdc and fill in project-specific rules
+alwaysApply: true
+---
+
+# Domain overview (project-specific)
+
+Copy this file to `domain-overview.mdc` and replace placeholders.
+
+## Core business rules
+
+| Rule | Description |
+|------|-------------|
+| **Source of input** | {{INPUT_LAYER}} — only this layer may edit primary data |
+| **Aggregates** | {{AGGREGATE_RULE}} — computed, not stored in DB (if applicable) |
+| **Period model** | {{PERIOD_ID_FORMAT}} |
+
+## Do not
+
+- Let users edit aggregated totals directly when input layer is elsewhere
+- Store denormalized totals in DB if spec says compute on read
+- Change period ID format without docs-sync
+
+## References
+
+- Requirements: `{{DOCS_REQUIREMENTS}}`
+- UI locked rules: `{{DOCS_UI}}`
